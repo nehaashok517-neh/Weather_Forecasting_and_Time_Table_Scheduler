@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neha.dev - Portfolio</title>
+    <!-- Bootstrap 5 CSS via CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts for typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Base typography and smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a; /* Sleek dark slate background */
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        /* --- PRE-REQUISITE: SAVE image_7.png AS 'hero-bg.png' IN A FOLDER NAMED 'assets' --- */
+        /* This section creates the fixed, full-screen background image */
+        .page-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            /* Placeholder path - user must place the image */
+            background-image: url('assets/hero-bg.png'); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Parallax effect */
+            z-index: -2; /* Stays behind everything */
+        }
+
+        /* A dark overlay makes text readable over the image */
+        .page-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(15, 23, 42, 0.7); /* 70% dark slate overlay */
+            z-index: -1;
+        }
+
+        /* Header styling with backdrop blur */
+        .header-custom {
+            backdrop-filter: blur(8px);
+            background-color: rgba(150, 151, 152, 0.6) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .navbar-brand {
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        .text-dev {
+            color: #8bc7ff; /* Cyan accent for '.dev' */
+        }
+        .nav-link {
+            font-weight: 600;
+            color: #f8fafc !important;
+            transition: color 0.2s;
+        }
+        .nav-link:hover {
+            color: #38bdf8 !important;
+        }
+
+        /* Hero Text Area */
+        .hero-section {
+            height: 100vh; /* Centered vertically on screen */
+            padding-top: 100px; /* Accounts for navbar height */
+        }
+        .text-hero-title {
+            color: #ffffff;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+        .text-hero-subtitle {
+            color: #cbd5e1; /* Lighter text */
+            font-weight: 400;
+            letter-spacing: -0.2px;
+        }
+
+        /* Project Cards styling */
+        .card-project {
+            background-color: #1e293b; /* Slightly lighter card bg */
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        .card-project:hover {
+            transform: translateY(-8px);
+            border-color: #38bdf8;
+            box-shadow: 0 10px 30px rgba(56, 189, 248, 0.08);
+        }
+        .badge-dev {
+            background: rgba(56, 189, 248, 0.1);
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            font-size: 0.8rem;
+        }
+        .text-project-title {
+            color: #f1f5f9;
+            font-weight: 700;
+        }
+        .text-project-desc {
+            color: #ffffff; /* Dimmed description */
+        }
+        .btn-project {
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            color: #fff;
+            border: none;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: opacity 0.2s;
+        }
+        .btn-project:hover {
+            opacity: 0.9;
+            color: #fff;
+        }
+
+        /* Contact Section */
+        .footer-custom {
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            background-color: #0b0f19; /* Deeper background for footer */
+        }  
+        /* Brighten footer description and copyright text for high visibility */
+        .footer-custom .text-muted, 
+           #contact .text-muted {
+    color: #d7d7d7 !important; /* Clean, highly readable light slate gray */
+          }
+    </style>
+</head>
+<body>
+
+  <!-- FIXED BACKGROUND LAYERS (MUST SAVE image_7.png AS assets/hero-bg.png) -->
+  <div class="page-background"></div>
+  <div class="page-overlay"></div>
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg header-custom navbar-dark fixed-top">
+    <div class="container py-2">
+      <a class="navbar-brand" href="#">NEHA<span class="text-dev">.dev</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto gap-3">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Text Section (Dynamic & Centered) -->
+  <header id="about" class="container hero-section d-flex flex-column justify-content-center text-center">
+    <h1 class="text-hero-title display-3 mb-3">Hi, I'm Neha</h1>
+    <p class="text-hero-subtitle fs-5 mx-auto" style="max-width: 650px;">
+        A Passionate Frontend Developer | Visual UI | Interaction Design.
+        Building production-grade web applications with precision and modern best practices.
+    </p>
+  </header>
+
+  <!-- Projects Gallery Section (For Task 2 & 3) -->
+  <section id="projects" class="container py-5 mb-5">
+    <div class="text-center mb-5 mt-5 pt-5">
+      <h2 class="fw-bold text-white display-5">Featured Internship Tasks</h2>
+      <p class="text-muted fs-5">Core engineering utilities built completely from scratch.</p>
+    </div>
+    
+    <div class="row g-4 justify-content-center">
+      
+      <!-- Project 1 Card (Todo List) -->
+      <div class="col-md-5 col-lg-4">
+        <div class="card card-project h-100 p-4">
+          <div class="card-body d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex gap-2 mb-3">
+                <span class="badge badge-dev rounded-pill">JavaScript ES6+</span>
+                <span class="badge badge-dev rounded-pill">LocalStorage</span>
+              </div>
+              <h5 class="card-title text-project-title mb-2">Dynamic Task Manager</h5>
+              <p class="card-text text-project-desc small">An interactive todo list workflow built with vanilla script hooks to manage and persist user state directly inside the browser local storage.</p>
+            </div>
+            <!-- User to adjust relative path when Task 2 folder is ready -->
+            <a href="../task2-todolist/index.html" class="btn btn-project w-100 mt-4 py-2">Launch Application</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 2 Card (Weather App) -->
+      <div class="col-md-5 col-lg-4">
+        <div class="card card-project h-100 p-4">
+          <div class="card-body d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex gap-2 mb-3">
+                <span class="badge badge-dev rounded-pill">REST API Integration</span>
+                <span class="badge badge-dev rounded-pill">Async/Fetch</span>
+              </div>
+              <h5 class="card-title text-project-title mb-2">Async Weather Dashboard</h5>
+              <p class="card-text text-project-desc small">A real-time metrics platform integrating external REST services to fetch, parse, and dynamic map global environmental attributes into user-facing data visualizations.</p>
+            </div>
+            <!-- User to adjust relative path when Task 3 folder is ready -->
+            <a href="../task3-weather-app/index.html" class="btn btn-project w-100 mt-4 py-2">Launch Application</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer / Contact -->
+  <footer id="contact" class="footer-custom text-white text-center py-5">
+    <div class="container py-3">
+      <h4 class="fw-bold text-white mb-3">Let's connect & collaborate</h4>
+      <p class="text-muted mb-4 small">Currently reviewing computer engineering tracks and interactive interface architectures.</p>
+      <p class="text-info small mb-1">neha@presidencyuniversity.in</p>
+      <p class="text-muted small">© 2026 Neha. Internship Assignment Documentation.</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JavaScript Bundle Core -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
